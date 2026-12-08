@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -106,6 +107,22 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders have been submitted yet.',
+      orderNumber: 'Order #',
+      submittedDate: 'Submitted',
+      items: 'Items',
+      total: 'Total',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      unitCost: 'unit cost',
+      itemLeadTime: 'lead time',
+      days: '{count} days',
+      statusSubmitted: 'Submitted',
+      loadFailed: 'Could not load submitted orders.'
+    },
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
@@ -185,6 +202,38 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restocking order within your budget, prioritized by demand trend',
+    budget: 'Budget',
+    budgetHelp: 'Items are ranked by demand trend and forecasted growth, then added until the budget is used.',
+    recommendedTotal: 'Recommended Total',
+    remainingBudget: 'Remaining Budget',
+    longestLeadTime: 'Longest Lead Time',
+    days: '{count} days',
+    recommendations: 'Recommendations',
+    partialFill: '{quantity} of {total}',
+    partialNote: 'Partial quantity: only part of the forecasted demand fits the remaining budget.',
+    empty: 'The budget is too low to recommend any items. Increase the budget to see recommendations.',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    orderPlaced: 'Order {orderNumber} submitted',
+    orderSummary: 'Total {total}, expected delivery {date}.',
+    viewOrders: 'View in Orders',
+    orderFailed: 'Failed to place order',
+    loadFailed: 'Failed to load demand forecasts',
+    table: {
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time (days)'
     }
   },
 
@@ -309,6 +358,34 @@ export default {
     english: 'English',
     japanese: 'Japanese',
     selectLanguage: 'Select Language'
+  },
+
+  // Purchase Order modal
+  purchaseOrder: {
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order Details',
+    item: 'Item',
+    orderId: 'Order ID',
+    shortage: 'Shortage',
+    units: 'units',
+    supplierName: 'Supplier Name',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost (USD)',
+    expectedDelivery: 'Expected Delivery Date',
+    notes: 'Notes (optional)',
+    notesLabel: 'Notes',
+    total: 'Total',
+    poId: 'PO Number',
+    status: 'Status',
+    createdDate: 'Created Date',
+    submit: 'Create Purchase Order',
+    saving: 'Saving...',
+    errSupplier: 'Supplier name is required.',
+    errQuantity: 'Quantity must be a whole number greater than 0.',
+    errUnitCost: 'Unit cost must be greater than 0.',
+    errDate: 'Expected delivery date is required.',
+    errCreate: 'Failed to create purchase order.',
+    errLoad: 'Failed to load purchase order.'
   },
 
   // Common
