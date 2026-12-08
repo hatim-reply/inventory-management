@@ -1,0 +1,48 @@
+name: Claude Code Review
+
+# Reviews every PR when it is opened, updated or marked ready for review.
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+jobs:
+  claude-review:
+    # Skip drafts; the ready_for_review trigger picks them up once they're ready.
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Claude Code Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request. Follow the conventions in CLAUDE.md,
+            server/CLAUDE.md and client/CLAUDE.md. Focus on:
+
+            1. Correctness: bugs, unhandled edge cases, error handling
+            2. Security: input validation, and no credentials, internal
+               hostnames or private registry URLs (this repository is public)
+            3. Vue 3 and FastAPI best practices, including Pydantic models
+               kept in sync with the JSON data in server/data/
+            4. Tests: new backend endpoints should have tests in tests/backend/
+
+            Use inline comments for specific issues and one top-level
+            comment for the overall summary. Be concise.
+
+          # Read-only tools: the review can comment but not push changes.
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
